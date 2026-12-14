@@ -11,8 +11,9 @@ One ticket = one branch = one PR = one session. Follow `AGENTS.md` throughout.
    `docs/tickets/*.md` (not `archive/`) and ask which one.
 2. **Understand it.** Read the ticket, the linked ADRs/architecture sections and the code it touches. Restate the
    acceptance criteria and anything explicitly out of scope. Ask only if a requirement is genuinely ambiguous.
-3. **Branch.** From an up-to-date `develop`: `git switch -c <type>/<NN>-<slug>` where `<type>` is `feat`, `fix` or
-   `chore` and `<NN>-<slug>` is the ticket file name without `.md`.
+3. **Branch.** Never work in the main checkout. From an up-to-date `develop`, create a worktree on a new branch:
+   `git worktree add ../drink-exchange-<NN>-<slug> -b <type>/<NN>-<slug> develop`, where `<type>` is `feat`, `fix` or
+   `chore` and `<NN>-<slug>` is the ticket file name without `.md`. Do all further steps inside that worktree.
 4. **Plan.** Outline the change (files, models/migrations, payload changes, tests). Payload changes touch backend and
    frontend in the same PR.
 5. **Implement** only what the acceptance criteria require. Write the tests alongside the code.
